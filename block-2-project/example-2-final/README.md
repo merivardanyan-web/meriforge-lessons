@@ -2,7 +2,7 @@
 
 Տեխնիկայի խանութ՝ HTML/CSS բլոկի 9 էջը, որոնք կենդանացել են JavaScript-ով (Բլոկ 2-ի նախագիծ)։
 
-**Դեմո՝** https://username.github.io/technomarket/
+**Դեմո՝** https://merivardanyan-web.github.io/meriforge-lessons/block-2-project/example-2-final/
 
 ## Գործարկում
 Մոդուլներն ու `fetch`-ը չեն աշխատում `file://`-ով։ Բացիր Live Server-ով (VS Code) կամ GitHub Pages-ում։
