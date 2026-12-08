@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack Web Development · 72 урока</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;700&family=Noto+Serif+Armenian:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css">
+<style>
+/* ---------- Заголовок блока ---------- */
+.blk{margin:44px 0 0}
+.blk__head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:14px; flex-wrap:wrap;
+  border-bottom:2px solid var(--rule); padding-bottom:10px; margin-bottom:6px;
+}
+.blk__title{
+  font-family:"Noto Serif Armenian", serif; font-weight:700;
+  font-size:1.5rem; line-height:1.2; margin:0;
+}
+.blk__meta{
+  font-family:"JetBrains Mono", monospace; font-size:11px;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+}
+.blk__note{color:var(--muted); font-size:.9rem; margin:10px 0 16px}
+
+/* ---------- Полоса прогресса ---------- */
+.bar{height:5px; border-radius:99px; background:var(--rule); overflow:hidden; margin:12px 0 18px}
+.bar i{display:block; height:100%; background:var(--pen); border-radius:99px}
+
+/* ---------- Список уроков ---------- */
+.lessons{
+  display:grid; gap:8px;
+  grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+  margin:0; padding:0; list-style:none;
+}
+.lessons li{margin:0}
+
+.les{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 14px; border:1px solid var(--rule); border-radius:9px;
+  background:var(--card); text-decoration:none; color:inherit;
+  transition:border-color .15s, transform .15s, box-shadow .15s;
+  height:100%;
+}
+.les:hover{border-color:var(--pen); transform:translateY(-1px); box-shadow:var(--shadow)}
+.les:focus-visible{outline:2px solid var(--pen); outline-offset:2px}
+
+.les__n{
+  flex:0 0 auto; width:34px; height:34px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:"JetBrains Mono", monospace; font-size:13px; font-weight:700;
+  background:color-mix(in srgb, var(--pen) 12%, transparent); color:var(--pen);
+}
+.les__t{font-size:.94rem; line-height:1.35}
+.les__sub{display:block; font-size:.78rem; color:var(--muted); margin-top:1px}
+
+/* Дополнительный материал */
+.les--extra .les__n{
+  background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok);
+  font-size:15px;
+}
+
+/* Пока не готово */
+.les--soon{
+  opacity:.5; cursor:default; border-style:dashed;
+  pointer-events:none;
+}
+.les--soon .les__n{background:color-mix(in srgb, var(--ink) 8%, transparent); color:var(--muted)}
+
+/* ---------- Итоговая статистика ---------- */
+.stats{
+  display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(140px,1fr));
+  margin:26px 0 6px;
+}
+.stat{
+  border:1px solid var(--rule); border-radius:10px; padding:14px 16px;
+  background:var(--card);
+}
+.stat b{display:block; font-size:1.7rem; line-height:1.1; font-family:"Noto Serif Armenian", serif}
+.stat span{font-size:.8rem; color:var(--muted)}
+
+/* ---------- Общие файлы ---------- */
+.assets{
+  display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0;
+  padding:0; list-style:none;
+}
+.assets a{
+  display:inline-block; padding:7px 13px; border-radius:7px;
+  border:1px solid var(--rule); background:var(--card);
+  font-family:"JetBrains Mono", monospace; font-size:12.5px;
+  text-decoration:none; color:inherit;
+}
+.assets a:hover{border-color:var(--pen); color:var(--pen)}
+
+@media (max-width:640px){
+  .lessons{grid-template-columns:1fr}
+  .blk__title{font-size:1.25rem}
+}
+</style>
+<script src="lesson-css.js" defer></script>
+</head>
+<body>
+
+<div class="sheet">
+<div class="inner">
+
+  <div class="topbar">
+    <div class="brand">Full&nbsp;Stack · <b>Все уроки</b></div>
+    <button class="toggle" id="themeBtn" aria-label="Сменить тему">
+      <span id="themeIcon">☾</span><span id="themeTxt">Тёмная</span>
+    </button>
+  </div>
+
+  <p class="eyebrow">Учебная программа · 3 блока · 144 часа</p>
+  <h1>Full Stack Web Development</h1>
+  <p class="lede">72 урока по 2 академических часа. Путь от полного нуля до полноценного веб-разработчика: от HTML и CSS до Laravel. Каждый урок — это отдельный файл с объяснениями, работающими примерами и домашним заданием.</p>
+
+  <div class="stats">
+    <div class="stat"><b>72</b><span>всего уроков</span></div>
+    <div class="stat"><b>72</b><span>готовых урока</span></div>
+    <div class="stat"><b>3</b><span>учебных блока</span></div>
+    <div class="stat"><b>144</b><span>академических часа</span></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- БЛОК 1 · HTML / CSS                                          -->
+  <!-- ============================================================ -->
+  <section class="blk">
+    <div class="blk__head">
+      <h2 class="blk__title">Блок 1 · HTML и CSS</h2>
+      <span class="blk__meta">24 / 24 · ✓ завершено</span>
+    </div>
+    <p class="blk__note">От базовой HTML-структуры до полноценного адаптивного сайта. Главная тема — система построения страницы <code>main &gt; section &gt; .row &gt; .col &gt; .wrapper</code> и разделение CSS на <code>global.css</code> и <code>main.css</code>.</p>
+
+    <div class="bar"><i style="width:100%"></i></div>
+
+    <ul class="lessons">
+      <li><a class="les" href="html-lesson-01.html">
+        <span class="les__n">01</span>
+        <span class="les__t">Как работает веб<span class="les__sub">Структура HTML, теги, вложенность</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-02.html">
+        <span class="les__n">02</span>
+        <span class="les__t">Текст и контент<span class="les__sub">Списки, ссылки, изображения, пути к файлам</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-03.html">
+        <span class="les__n">03</span>
+        <span class="les__t">Таблицы<span class="les__sub">Правильная вложенность, colspan, scope</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-04.html">
+        <span class="les__n">04</span>
+        <span class="les__t">Формы<span class="les__sub">input, label, select, проверка данных</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-05.html">
+        <span class="les__n">05</span>
+        <span class="les__t">Семантический HTML<span class="les__sub">header, main, section, article</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-06.html">
+        <span class="les__n">06</span>
+        <span class="les__t">Селекторы и каскад CSS<span class="les__sub">Специфичность · создаём global.css</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-07.html">
+        <span class="les__n">07</span>
+        <span class="les__t">Цвета и типографика<span class="les__sub">Контраст, шрифты, единица измерения rem</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-08.html">
+        <span class="les__n">08</span>
+        <span class="les__t">Блочная модель (Box Model)<span class="les__sub">padding, margin, box-sizing</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-09.html">
+        <span class="les__n">09</span>
+        <span class="les__t">display и обычный поток элементов<span class="les__sub">block, inline, overflow</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-10.html">
+        <span class="les__n">10</span>
+        <span class="les__t">Система построения макета<span class="les__sub">.row · .col · .wrapper — фундаментальный урок</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-11.html">
+        <span class="les__n">11</span>
+        <span class="les__t">Структура и Flexbox I<span class="les__sub">Оси, justify, align</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-12.html">
+        <span class="les__n">12</span>
+        <span class="les__t">Структура и Flexbox II<span class="les__sub">flex-grow, gap, wrap</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-13.html">
+        <span class="les__n">13</span>
+        <span class="les__t">От дизайна к коду<span class="les__sub">Измерение макета → main.css → HTML</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-14.html">
+        <span class="les__n">14</span>
+        <span class="les__t">Адаптивная вёрстка<span class="les__sub">Media queries, контрольные точки, clamp</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-15.html">
+        <span class="les__n">15</span>
+        <span class="les__t">position и z-index<span class="les__sub">sticky, absolute, контексты наложения</span></span></a></li>
+
+      <li><a class="les les--extra" href="html-lesson-15-practice.html">
+        <span class="les__n">＋</span>
+        <span class="les__t">Дополнение · 16 примеров position<span class="les__sub">Практические шаблоны и разбор ошибок</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-16.html">
+        <span class="les__n">16</span>
+        <span class="les__t">Изображения и мультимедиа<span class="les__sub">object-fit, aspect-ratio, SVG, srcset</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-17.html">
+        <span class="les__n">17</span>
+        <span class="les__t">Компоненты<span class="les__sub">Карточки, кнопки, BEM, ::before</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-18.html">
+        <span class="les__n">18</span>
+        <span class="les__t">Навигация<span class="les__sub">Бургер-меню, выпадающее меню, footer</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-19.html">
+        <span class="les__n">19</span>
+        <span class="les__t">Переменные CSS и темы оформления<span class="les__sub">Дизайн-токены, тёмная и светлая темы</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-20.html">
+        <span class="les__n">20</span>
+        <span class="les__t">CSS Grid<span class="les__sub">auto-fit, minmax · когда использовать Grid, а когда Flexbox</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-21.html">
+        <span class="les__n">21</span>
+        <span class="les__t">Переходы и анимации<span class="les__sub">transition, transform, keyframes</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-22.html">
+        <span class="les__n">22</span>
+        <span class="les__t">Проект · день 1<span class="les__sub">Создание структуры и расположения элементов Landing Page</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-23.html">
+        <span class="les__n">23</span>
+        <span class="les__t">Проект · день 2<span class="les__sub">Адаптивность, доработка и публикация сайта</span></span></a></li>
+
+      <li><a class="les" href="html-lesson-24.html">
+        <span class="les__n">24</span>
+        <span class="les__t">Итоговый урок<span class="les__sub">Подведение итогов и переход к блоку JavaScript</span></span></a></li>
+
+      <li><a class="les" href="block-1-homework/index.html">
+        <span class="les__n">✎</span>
+        <span class="les__t">Домашние задания · мини-проекты<span class="les__sub">После каждого урока: задание → стартовый шаблон → готовый пример. Только изученные темы</span></span></a></li>
+
+      <li><a class="les" href="block-1-project/index.html">
+        <span class="les__n">★</span>
+        <span class="les__t">Проект блока · задания и примеры<span class="les__sub">ТехноМаркет · 9 страниц · 3 задания → 2 примера · защита проекта</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- БЛОК 2 · JavaScript                                          -->
+  <!-- ============================================================ -->
+  <section class="blk">
+    <div class="blk__head">
+      <h2 class="blk__title">Блок 2 · JavaScript</h2>
+      <span class="blk__meta">24 / 24 · ✓ завершено</span>
+    </div>
+    <p class="blk__note">От основ JavaScript до ООП и работы с API. Главная идея: <strong>изменение состояния → render()</strong>, единый источник данных и делегирование событий. Это те же принципы, на которых построены React и Vue.</p>
+
+    <div class="bar"><i style="width:100%"></i></div>
+
+    <ul class="lessons">
+      <li><a class="les" href="js-lesson-01.html">
+        <span class="les__n">01</span>
+        <span class="les__t">Введение в JavaScript<span class="les__sub">Console, переменные, типы данных</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-02.html">
+        <span class="les__n">02</span>
+        <span class="les__t">Операторы и условия<span class="les__sub">truthy/falsy, if, switch, тернарный оператор</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-03.html">
+        <span class="les__n">03</span>
+        <span class="les__t">Циклы<span class="les__sub">for, while, break, вложенные циклы</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-04.html">
+        <span class="les__n">04</span>
+        <span class="les__t">Функции<span class="les__sub">DRY, return, стрелочные функции, область видимости</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-05.html">
+        <span class="les__n">05</span>
+        <span class="les__t">Массивы<span class="les__sub">push, slice, splice, передача по ссылке</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-06.html">
+        <span class="les__n">06</span>
+        <span class="les__t">Методы массивов<span class="les__sub">map, filter, reduce, sort</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-07.html">
+        <span class="les__n">07</span>
+        <span class="les__t">Объекты<span class="les__sub">Ключи, this, деструктуризация, spread</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-08.html">
+        <span class="les__n">08</span>
+        <span class="les__t">Строки, Math, Date<span class="les__sub">Встроенные инструменты JavaScript</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-09.html">
+        <span class="les__n">09</span>
+        <span class="les__t">DOM · поиск элементов<span class="les__sub">querySelector, навигация по DOM, closest</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-10.html">
+        <span class="les__n">10</span>
+        <span class="les__t">DOM · изменение элементов<span class="les__sub">classList, dataset, render()</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-11.html">
+        <span class="les__n">11</span>
+        <span class="les__t">События I<span class="les__sub">addEventListener, модальные окна, вкладки</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-12.html">
+        <span class="les__n">12</span>
+        <span class="les__t">События II<span class="les__sub">Всплытие событий, делегирование, список задач To-Do</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-13.html">
+        <span class="les__n">13</span>
+        <span class="les__t">Формы и проверка данных<span class="les__sub">FormData, регулярные выражения, отображение ошибок</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-14.html">
+        <span class="les__n">14</span>
+        <span class="les__t">API браузера<span class="les__sub">localStorage, таймеры, debounce</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-15.html">
+        <span class="les__n">15</span>
+        <span class="les__t">Мини-проект · день 1<span class="les__sub">Каталог товаров: фильтрация, поиск, сортировка</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-16.html">
+        <span class="les__n">16</span>
+        <span class="les__t">Мини-проект · день 2<span class="les__sub">Корзина, рефакторинг, отладка</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-17.html">
+        <span class="les__n">17</span>
+        <span class="les__t">Git и GitHub<span class="les__sub">Commit, ветки, GitHub Pages</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-18.html">
+        <span class="les__n">18</span>
+        <span class="les__t">ES-модули<span class="les__sub">import / export, разделение проекта на модули</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-19.html">
+        <span class="les__n">19</span>
+        <span class="les__t">Асинхронный JavaScript I<span class="les__sub">Event loop, callbacks, Promise</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-20.html">
+        <span class="les__n">20</span>
+        <span class="les__t">fetch и async/await<span class="les__sub">HTTP, три состояния запроса, обработка ошибок</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-21.html">
+        <span class="les__n">21</span>
+        <span class="les__t">Продвинутая работа с API<span class="les__sub">Пагинация, AbortController, CORS</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-22.html">
+        <span class="les__n">22</span>
+        <span class="les__t">ООП в JavaScript<span class="les__sub">class, наследование, #private</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-23.html">
+        <span class="les__n">23</span>
+        <span class="les__t">Замыкания и обработка ошибок<span class="les__sub">Closures, собственные типы ошибок, Set, Map</span></span></a></li>
+
+      <li><a class="les" href="js-lesson-24.html">
+        <span class="les__n">24</span>
+        <span class="les__t">Итоги и финальный проект<span class="les__sub">Оценивание и дальнейший план обучения</span></span></a></li>
+
+      <li><a class="les" href="block-2-homework/index.html">
+        <span class="les__n">✎</span>
+        <span class="les__t">Домашние задания · мини-проекты<span class="les__sub">Читательский дневник Ани: от Console до API. Только изученные темы</span></span></a></li>
+
+      <li><a class="les" href="block-2-project/index.html">
+        <span class="les__n">★</span>
+        <span class="les__t">Проект блока · задания и примеры<span class="les__sub">ТехноМаркет на JavaScript · 3 задания → 2 примера · защита проекта</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- БЛОК 3 · PHP                                                 -->
+  <!-- ============================================================ -->
+  <section class="blk">
+    <div class="blk__head">
+      <h2 class="blk__title">Блок 3 · PHP, MVC, Laravel и карьера</h2>
+      <span class="blk__meta">24 / 24 готово</span>
+    </div>
+    <p class="blk__note">Серверная разработка: от чистого PHP до Laravel. Безопасность изучается на протяжении четырёх отдельных уроков (05, 06, 10, 16). Последние три урока посвящены карьере и строятся на основе собственного проекта ученика.</p>
+
+    <div class="bar"><i style="width:100%"></i></div>
+
+    <ul class="lessons">
+      <li><a class="les" href="php-lesson-01.html"><span class="les__n">01</span><span class="les__t">Сервер и рабочее окружение<span class="les__sub">Laragon, первая PHP-страница, var_dump</span></span></a></li>
+      <li><a class="les" href="php-lesson-02.html"><span class="les__n">02</span><span class="les__t">Синтаксис PHP после JavaScript<span class="les__sub">Типы данных, == и ===, условия, циклы</span></span></a></li>
+      <li><a class="les" href="php-lesson-03.html"><span class="les__n">03</span><span class="les__t">Массивы и функции<span class="les__sub">Ассоциативные массивы, foreach, объявление типов</span></span></a></li>
+      <li><a class="les" href="php-lesson-04.html"><span class="les__n">04</span><span class="les__t">AI как рабочий инструмент<span class="les__sub">Создание запросов (промптов), проверка результатов, этика и ограничения</span></span></a></li>
+      <li><a class="les" href="php-lesson-05.html"><span class="les__n">05</span><span class="les__t">Шаблоны и XSS<span class="les__sub">layout, render(), htmlspecialchars</span></span></a></li>
+      <li><a class="les" href="php-lesson-06.html"><span class="les__n">06</span><span class="les__t">Формы и проверка данных<span class="les__sub">GET, POST, серверная проверка, PRG</span></span></a></li>
+      <li><a class="les" href="php-lesson-07.html"><span class="les__n">07</span><span class="les__t">Сессии, cookie и файлы<span class="les__sub">Состояние, flash-сообщения, корзина, загрузка файлов</span></span></a></li>
+      <li><a class="les" href="php-lesson-08.html"><span class="les__n">08</span><span class="les__t">SQL I · таблицы и запросы<span class="les__sub">Одна таблица, INSERT, SELECT, UPDATE, DELETE</span></span></a></li>
+      <li><a class="les" href="php-lesson-09.html"><span class="les__n">09</span><span class="les__t">SQL II · связи между таблицами и JOIN<span class="les__sub">Foreign key, JOIN, GROUP BY</span></span></a></li>
+      <li><a class="les" href="php-lesson-10.html"><span class="les__n">10</span><span class="les__t">PDO и SQL-инъекции<span class="les__sub">Подготовленные запросы (Prepared Statements), безопасность</span></span></a></li>
+      <li><a class="les" href="php-lesson-11.html"><span class="les__n">11</span><span class="les__t">CRUD · панель администратора<span class="les__sub">INSERT, UPDATE, DELETE, транзакции</span></span></a></li>
+      <li><a class="les" href="php-lesson-12.html"><span class="les__n">12</span><span class="les__t">ООП · классы и объекты<span class="les__sub">class, $this, readonly, фабрика объектов</span></span></a></li>
+      <li><a class="les" href="php-lesson-13.html"><span class="les__n">13</span><span class="les__t">ООП · наследование и интерфейсы<span class="les__sub">extends, interface, abstract, композиция</span></span></a></li>
+      <li><a class="les" href="php-lesson-14.html"><span class="les__n">14</span><span class="les__t">Composer, namespace, Repository<span class="les__sub">Autoload, PSR-4, зависимости</span></span></a></li>
+      <li><a class="les" href="php-lesson-15.html"><span class="les__n">15</span><span class="les__t">Мини-MVC<span class="les__sub">Router, контроллеры, Front Controller</span></span></a></li>
+      <li><a class="les" href="php-lesson-16.html"><span class="les__n">16</span><span class="les__t">Аутентификация и CSRF<span class="les__sub">password_hash, вход, регистрация, токены</span></span></a></li>
+      <li><a class="les" href="php-lesson-17.html"><span class="les__n">17</span><span class="les__t">Создание собственного REST API<span class="les__sub">JSON, HTTP-коды состояния, fetch</span></span></a></li>
+      <li><a class="les" href="php-lesson-18.html"><span class="les__n">18</span><span class="les__t">Laravel · введение<span class="les__sub">Artisan, маршрутизация (routing) · аналогия с твоим Router</span></span></a></li>
+      <li><a class="les" href="php-lesson-19.html"><span class="les__n">19</span><span class="les__t">Laravel · Blade и Controllers<span class="les__sub">Layout, компоненты, autowiring, resource</span></span></a></li>
+      <li><a class="les" href="php-lesson-20.html"><span class="les__n">20</span><span class="les__t">Laravel · Eloquent<span class="les__sub">Миграции, связи между моделями, проблема N+1, mass assignment</span></span></a></li>
+      <li><a class="les" href="php-lesson-21.html"><span class="les__n">21</span><span class="les__t">Laravel · валидация и авторизация<span class="les__sub">Form Request, Fortify, Gate</span></span></a></li>
+      <li><a class="les" href="php-lesson-22.html"><span class="les__n">22</span><span class="les__t">От проекта к портфолио<span class="les__sub">Deploy, README, GitHub, LinkedIn</span></span></a></li>
+      <li><a class="les" href="php-lesson-23.html"><span class="les__n">23</span><span class="les__t">Резюме, ATS и рынок труда<span class="les__sub">Адаптация резюме с помощью AI, Армения, удалённая работа, фриланс</span></span></a></li>
+      <li><a class="les" href="php-lesson-24.html"><span class="les__n">24</span><span class="les__t">Собеседование и завершение курса<span class="les__sub">Вопросы, психология, зарплата</span></span></a></li>
+
+      <li><a class="les" href="block-3-homework/index.html">
+        <span class="les__n">✎</span>
+        <span class="les__t">Домашние задания · мини-проекты<span class="les__sub">Книжный клуб Ани: от index.php до Laravel. Только изученные темы</span></span></a></li>
+
+      <li><a class="les" href="block-3-project/index.html">
+        <span class="les__n">★</span>
+        <span class="les__t">Проект блока · задания и примеры<span class="les__sub">ТехноМаркет на сервере · 3 задания → 3 примера · защита проекта</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- ФИНАЛЬНЫЙ ПРОЕКТ                                             -->
+  <!-- ============================================================ -->
+  <section class="blk">
+    <div class="blk__head">
+      <h2 class="blk__title">Финальный проект</h2>
+      <span class="blk__meta">4 недели · защита проекта</span>
+    </div>
+    <p class="blk__note">Разработка собственного Full Stack-приложения на новую тему с использованием всех навыков, полученных в трёх учебных блоках. Шесть вариантов проектов, обязательные требования со ссылками на соответствующие уроки, четыре контрольные точки с заданиями и примерами, стартовые шаблоны, полностью готовый и протестированный пример, система оценивания на 100 баллов и структура защиты проекта.</p>
+
+    <ul class="lessons">
+      <li><a class="les" href="final-project.html"><span class="les__n">★</span><span class="les__t">Твоё собственное Full Stack-приложение<span class="les__sub">Laravel + JS + собственный CSS · публикация · README · защита проекта</span></span></a></li>
+      <li><a class="les" href="final-project/checkpoint-1.html"><span class="les__n">1</span><span class="les__t">Контрольная точка 1 · Основа проекта<span class="les__sub">Идея проекта, схема базы данных, миграции, seeder</span></span></a></li>
+      <li><a class="les" href="final-project/checkpoint-2.html"><span class="les__n">2</span><span class="les__t">Контрольная точка 2 · Публичная часть и админ-панель<span class="les__sub">Список, фильтры, CRUD, Form Request</span></span></a></li>
+      <li><a class="les" href="final-project/checkpoint-3.html"><span class="les__n">3</span><span class="les__t">Контрольная точка 3 · Вход, роли и JavaScript<span class="les__sub">Policy, «сложная функция», fetch, первая публикация проекта</span></span></a></li>
+      <li><a class="les" href="final-project/checkpoint-4.html"><span class="les__n">4</span><span class="les__t">Контрольная точка 4 · Публикация проекта<span class="les__sub">Smoke test, README, план защиты проекта</span></span></a></li>
+      <li><a class="les" href="final-project/example-sevan-barber/README.md"><span class="les__n">◆</span><span class="les__t">Пример проекта · Sevan Barber<span class="les__sub">Система записи в барбершоп · Laravel 12 · 83 проверки</span></span></a></li>
+      <li><a class="les" href="final-project/starter/README.md"><span class="les__n">▢</span><span class="les__t">Starter · стартовый набор<span class="les__sub">Шаблоны и дополнительные инструменты (по желанию)</span></span></a></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="blk">
+    <div class="blk__head">
+      <h2 class="blk__title">Общие файлы</h2>
+      <span class="blk__meta">Assets</span>
+    </div>
+    <p class="blk__note">Все уроки используют эти файлы. Здесь также представлены примеры файлов <code>global.css</code> и <code>main.css</code>, которые мы будем создавать по ходу обучения.</p>
+
+    <ul class="assets">
+      <li><a href="lesson.css">lesson.css</a></li>
+      <li><a href="lesson.js">lesson.js</a></li>
+      <li><a href="lesson-css.js">lesson-css.js</a></li>
+      <li><a href="global.css">global.css</a></li>
+      <li><a href="main.css">main.css</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Full Stack Web Development · 72 урока · 3 блока</span>
+    <span>Учебная программа</span>
+  </footer>
+
+</div>
+</div>
+
+</body>
+</html>
